@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>이글루코퍼레이션 정보보호컨설팅 지원자 홍승희 PT 면접 발표자료</title>
+<meta property="og:title" content="이글루코퍼레이션 정보보호컨설팅 지원자 홍승희 PT 면접 발표자료">
+<meta property="og:image" content="slides/slide-01.jpg">
+<style>
+  :root { --bg:#111418; --bar:#1a1e24; --fg:#e8ebef; --muted:#8b94a0; --accent:#00a88a; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { height:100%; background:var(--bg); color:var(--fg);
+    font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; }
+  body { display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--bar); font-size:14px; }
+  header h1 { font-size:14px; font-weight:500; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header a, header button { color:var(--fg); background:none; border:1px solid #39414c; border-radius:6px;
+    padding:6px 12px; font:inherit; font-size:13px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+  header a:hover, header button:hover { border-color:var(--accent); color:var(--accent); }
+  main { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; position:relative; padding:12px; }
+  #stage { position:relative; max-width:100%; max-height:100%; aspect-ratio:16/9; width:min(100%, calc((100vh - 170px) * 16 / 9));
+    background:#fff; box-shadow:0 8px 40px rgba(0,0,0,.5); }
+  #stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; }
+  .nav { position:absolute; top:0; bottom:0; width:18%; border:0; background:none; cursor:pointer; color:transparent; font-size:40px; }
+  .nav:hover { color:rgba(0,0,0,.35); background:linear-gradient(90deg, rgba(0,0,0,.06), transparent); }
+  #prev { left:0; } #next { right:0; transform:scaleX(-1); }
+  #next:hover { background:linear-gradient(90deg, rgba(0,0,0,.06), transparent); }
+  footer { background:var(--bar); padding:8px 16px 12px; }
+  #bar { height:3px; background:#2b323b; border-radius:2px; margin-bottom:8px; }
+  #bar div { height:100%; width:0; background:var(--accent); border-radius:2px; transition:width .2s; }
+  #thumbs { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+  #thumbs button { flex:0 0 auto; width:96px; aspect-ratio:16/9; padding:0; border:2px solid transparent; border-radius:4px;
+    background:#fff center/cover no-repeat; cursor:pointer; opacity:.6; }
+  #thumbs button.on { border-color:var(--accent); opacity:1; }
+  #thumbs button:hover { opacity:1; }
+  #count { color:var(--muted); font-size:13px; min-width:56px; text-align:center; }
+  :fullscreen header, :fullscreen footer { display:none; }
+  :fullscreen #stage { width:min(100vw, 100vh * 16 / 9); }
+  @media (max-width:640px) { header h1 { display:none; } #thumbs button { width:72px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>이글루코퍼레이션 정보보호컨설팅 지원자 홍승희 PT 면접 발표자료</h1>
+  <span id="count">1 / 11</span>
+  <button id="fs" type="button">전체화면</button>
+  <a href="presentation.pdf" download>PDF 다운로드</a>
+</header>
+<main>
+  <div id="stage">
+    <img id="slide" alt="" decoding="async">
+    <button class="nav" id="prev" type="button" aria-label="이전 슬라이드">‹</button>
+    <button class="nav" id="next" type="button" aria-label="다음 슬라이드">‹</button>
+  </div>
+</main>
+<footer>
+  <div id="bar"><div></div></div>
+  <div id="thumbs"></div>
+</footer>
+<script>
+(function () {
+  var N = 11, cur = 1;
+  var img = document.getElementById('slide'), count = document.getElementById('count');
+  var bar = document.querySelector('#bar div'), thumbs = document.getElementById('thumbs');
+  function src(i) { return 'slides/slide-' + (i < 10 ? '0' : '') + i + '.jpg'; }
+  for (var i = 1; i <= N; i++) (function (i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.style.backgroundImage = 'url(' + src(i) + ')';
+    b.setAttribute('aria-label', i + '번 슬라이드');
+    b.onclick = function () { go(i); };
+    thumbs.appendChild(b);
+  })(i);
+  function go(n) {
+    cur = Math.max(1, Math.min(N, n));
+    img.src = src(cur); img.alt = cur + '번 슬라이드';
+    count.textContent = cur + ' / ' + N;
+    bar.style.width = (cur / N * 100) + '%';
+    Array.prototype.forEach.call(thumbs.children, function (b, k) {
+      b.classList.toggle('on', k === cur - 1);
+      if (k === cur - 1) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    if (location.hash !== '#' + cur) history.replaceState(null, '', '#' + cur);
+    if (cur < N) new Image().src = src(cur + 1);
+  }
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(1);
+    else if (e.key === 'End') go(N);
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+  });
+  var x0 = null;
+  document.getElementById('stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  });
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  }
+  document.getElementById('fs').onclick = toggleFs;
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) go(n); });
+  go(parseInt(location.hash.slice(1), 10) || 1);
+})();
+</script>
+</body>
+</html>
